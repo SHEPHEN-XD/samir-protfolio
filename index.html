@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mohammad Sheikh Samir — Cybersecurity Specialist & Ethical Hacker</title>
+<meta name="description" content="Live hacker-themed portfolio — Mohammad Sheikh Samir. Cybersecurity, social media recovery, pentests, bug bounty." />
+<style>
+  :root{
+    --bg:#05060a; --muted:#9fb3bd;
+    --green:#00ff6a; --cyan:#00d1ff; --blue:#1877F2;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,Roboto,Arial;background:linear-gradient(180deg,#03040a,#061222 70%);color:#dff8f6;overflow-x:hidden}
+  /* canvas grid behind */
+  #bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .wrap{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:18px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;
+       background:linear-gradient(135deg,var(--green),var(--cyan));color:#02101a;box-shadow:0 8px 30px rgba(0,209,255,0.06)}
+  .brand h1{margin:0;font-size:16px;letter-spacing:0.2px;display:flex;align-items:center;gap:8px}
+  .brand p{margin:0;font-size:12px;color:var(--muted)}
+  /* blue tick */
+  .blue-tick{width:18px;height:18px;border-radius:50%;background:var(--blue);display:inline-flex;align-items:center;justify-content:center;
+             color:white;font-weight:700;font-size:11px;box-shadow:0 0 14px rgba(24,119,242,0.28);position:relative;animation:tickPulse 2200ms infinite}
+  @keyframes tickPulse{
+    0% { box-shadow:0 0 0 0 rgba(24,119,242,0.45) }
+    60% { box-shadow:0 0 18px 6px rgba(24,119,242,0.06) }
+    100% { box-shadow:0 0 0 0 rgba(24,119,242,0) }
+  }
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1fr;gap:12px;padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);box-shadow:0 10px 40px rgba(0,0,0,0.6)}
+  @media(min-width:760px){.hero{grid-template-columns:1fr 360px}}
+  .left{display:flex;gap:12px;align-items:flex-start}
+  .avatar{width:96px;height:96px;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,0.04);box-shadow:0 10px 40px rgba(0,0,0,0.6)}
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block;filter:drop-shadow(0 6px 20px rgba(0,255,106,0.06))}
+  .name-wrap{display:flex;flex-direction:column}
+  .hello{font-size:13px;color:var(--muted);margin-bottom:4px}
+  .fullname{font-size:20px;margin:0;color:var(--green);display:flex;align-items:center;gap:8px}
+  .role{font-weight:700;color:var(--cyan);font-size:13px;margin-top:6px;display:flex;gap:8px;align-items:center}
+  .typed{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace;color:#bff5ff;font-weight:700}
+
+  .cta{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .btn{padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;text-decoration:none;font-weight:700}
+  .btn.primary{background:linear-gradient(90deg,var(--green),var(--cyan));color:#02101a;border:0}
+
+  /* quick card right */
+  .card{background:rgba(255,255,255,0.02);padding:12px;border-radius:12px}
+  .meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .socials{display:flex;gap:8px;flex-wrap:wrap}
+  .sicon{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.02);display:inline-flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none}
+
+  /* about: live typing + flicker */
+  .about{margin-top:12px;padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(0,0,0,0.12),rgba(255,255,255,0.01));position:relative;overflow:hidden}
+  .about .bio{color:var(--muted);font-size:14px;line-height:1.5}
+  .flicker{position:absolute;inset:0;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00) 30%, rgba(255,255,255,0.02));mix-blend-mode:overlay;opacity:0.12;pointer-events:none;animation:slowFlicker 6s infinite}
+  @keyframes slowFlicker{0%{opacity:0.08}50%{opacity:0.14}100%{opacity:0.08}}
+
+  /* skills animated */
+  .skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .skill{padding:10px 14px;border-radius:999px;font-weight:800;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.03);color:var(--green);box-shadow:0 6px 18px rgba(0,255,106,0.03);transform:translateY(10px);opacity:0;animation:skillIn 500ms forwards}
+  .skill:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 12px 30px rgba(0,209,255,0.12);color:#02101a;background:linear-gradient(90deg,var(--green),var(--cyan))}
+  @keyframes skillIn{to{transform:none;opacity:1}}
+
+  /* live terminal */
+  .terminal{background:#021a1f;padding:12px;border-radius:10px;font-family:ui-monospace,monospace;color:var(--cyan);margin-top:12px;box-shadow:0 6px 30px rgba(0,0,0,0.6)}
+  .term-line{white-space:pre-wrap}
+
+  /* audio controls / upload */
+  .audio-controls{display:flex;gap:8px;align-items:center;margin-top:12px}
+  .file-input{display:none}
+  .uploader{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;font-weight:700}
+
+  footer{margin:26px 0 40px 0;text-align:center;color:var(--muted);font-size:13px}
+
+  /* responsive adjustments */
+  @media(max-width:420px){
+    .avatar{width:78px;height:78px;border-radius:12px}
+    .fullname{font-size:18px}
+  }
+</style>
+</head>
+<body>
+  <!-- canvas for code-rain / matrix effect -->
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="wrap" role="main">
+    <!-- header -->
+    <header>
+      <div class="brand">
+        <div class="logo">M</div>
+        <div>
+          <h1>
+            Mohammad Sheikh Samir
+            <span style="display:inline-block;vertical-align:middle;margin-left:6px" class="blue-tick" title="Verified"></span>
+          </h1>
+          <p>Cybersecurity Specialist & Ethical Hacker</p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="uploader" id="imgBtn">Upload Photo</button>
+        <input type="file" accept="image/*" id="imgUpload" class="file-input">
+        <button class="uploader" id="audioBtn">Upload MP3 (Theme)</button>
+        <input type="file" accept="audio/*" id="audioUpload" class="file-input">
+      </div>
+    </header>
+
+    <!-- hero -->
+    <section class="hero" aria-label="Hero">
+      <div class="left card" style="padding:14px">
+        <div style="display:flex;gap:12px">
+          <div class="avatar" id="avatarBox">
+            <!-- default inline SVG fallback - will be replaced when user uploads -->
+            <img id="profileImg" src="data:image/svg+xml;utf8,
+              %3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='100%25' height='100%25' fill='%23021018'/%3E%3Ctext x='50%25' y='55%25' fill='%2300ff9a' font-size='72' font-family='Arial' text-anchor='middle'%3EMS%3C/text%3E%3C/svg%3E"
+              alt="profile" />
+          </div>
+          <div class="name-wrap">
+            <div class="hello">Hello — I'm</div>
+            <div class="fullname">Mohammad Sheikh Samir <span style="margin-left:6px" class="blue-tick" title="Verified"></span></div>
+            <div class="role">Cybersecurity Specialist & Ethical Hacker — <span class="typed" id="typedRole"></span></div>
+
+            <div class="cta">
+              <a class="btn primary" id="contactBtn" href="mailto:EMAIL_ADDRESS">Hire / Contact</a>
+              <a class="btn" href="#about">About</a>
+              <a class="btn" href="#skills">Skills</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="terminal" aria-live="polite">
+          <div class="term-line" id="termHero">$ python3 recon.py --target example.com</div>
+        </div>
+      </div>
+
+      <aside class="card" style="padding:12px">
+        <div class="meta"><div style="font-weight:800">Quick</div><div style="color:var(--muted)">Dhaka, Bangladesh</div></div>
+        <div style="margin-bottom:10px"><div style="font-size:13px;color:var(--muted)">Availability</div><div>Open for freelance & collaboration</div></div>
+        <div style="margin-bottom:10px"><div style="font-size:13px;color:var(--muted)">Works</div><div>Social recovery · Pentests · Bug bounty</div></div>
+        <div class="socials">
+          <a class="sicon" href="#" title="LinkedIn">in</a>
+          <a class="sicon" href="#" title="GitHub">GH</a>
+          <a class="sicon" href="#" title="Twitter">T</a>
+        </div>
+
+        <div style="margin-top:12px">
+          <div style="font-size:13px;color:var(--muted)">Play Theme</div>
+          <div class="audio-controls">
+            <button class="uploader" id="playBtn">Play</button>
+            <button class="uploader" id="pauseBtn">Pause</button>
+            <div id="audioName" style="font-size:13px;color:var(--muted);padding-left:8px"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- about with live typing -->
+    <section id="about" class="about" aria-label="About">
+      <div class="flicker"></div>
+      <h3 style="margin-top:0">About</h3>
+      <p class="bio" id="bioText"></p>
+    </section>
+
+    <!-- skills -->
+    <section id="skills" class="card" style="margin-top:12px;padding:14px">
+      <h3 style="margin:0 0 8px 0">Skills & Tools</h3>
+      <div class="skills" id="skillsWrap"></div>
+      <div class="terminal" style="margin-top:12px"><div class="term-line" id="termLive">$ nmap -sC -sV target.com</div></div>
+    </section>
+
+    <footer>© <span id="year"></span> Mohammad Sheikh Samir — Cybersecurity Specialist</footer>
+  </div>
+
+  <!-- audio element (hidden) -->
+  <audio id="themeAudio" loop></audio>
+
+<script>
+/* ========= utilities: year ========= */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ========= typed role in hero ========= */
+const roles = ['Penetration tester','Vulnerability researcher','Social-media recovery','Bug bounty hunter'];
+let rIdx=0, ch=0, forward=true;
+const typedEl = document.getElementById('typedRole');
+(function typeLoop(){
+  const word = roles[rIdx % roles.length];
+  if(forward){ ch++; if(ch>word.length){ forward=false; setTimeout(typeLoop,900); return; } }
+  else{ ch--; if(ch===0){ forward=true; rIdx++; setTimeout(typeLoop,200); return; } }
+  typedEl.textContent = word.slice(0,ch);
+  setTimeout(typeLoop,70);
+})();
+
+/* ========= terminal rotating commands ========= */
+const heroTerm = document.getElementById('termHero');
+const liveTerm = document.getElementById('termLive');
+const commands = [
+  '$ nmap -sC -sV example.com',
+  '$ python3 recon.py --target example.com --fast',
+  '$ sqlmap -u "http://example.com/vuln?id=1" --batch',
+  '$ ./exploit_demo --simulate'
+];
+let cmdI=0;
+setInterval(()=>{ heroTerm.textContent = commands[cmdI%commands.length]; liveTerm.textContent = commands[(cmdI+1)%commands.length]; cmdI++; }, 2600);
+
+/* ========= skills inject + stagger ========= */
+const skills = [
+  '🐍 Python','🐘 PHP','🟢 Go','📚 Learning: C Programming',
+  '🚀 Python-Flask','🚀 Python-FastApi','🤖 Telegram Bots',
+  '🤖 SEO & Web Security','🌐 Web Scraping','📡 APIs Handling',
+  '🖥 Full-Stack Web Dev','🔒 Facebook recovery','🔒 Copyright'
+];
+const skillsWrap = document.getElementById('skillsWrap');
+skills.forEach((s,i)=>{
+  const el = document.createElement('div');
+  el.className='skill';
+  el.style.animationDelay = (i*90)+'ms';
+  el.textContent = s;
+  skillsWrap.appendChild(el);
+});
+
+/* ========= about live typing with extra flair ========= */
+const bioLines = [
+  "He is a cybersecurity specialist, ethical hacker, and social media recovery expert from Bangladesh.",
+  "Known for helping people recover hacked social media accounts and for combating online harassment and other harmful digital content."
+];
+const bioEl = document.getElementById('bioText');
+let lineIdx=0, pos=0;
+function bioType(){
+  const line = bioLines[lineIdx];
+  if(pos <= line.length){
+    bioEl.textContent = line.slice(0,pos) + (pos%2 ? '▮' : '');
+    pos++;
+    setTimeout(bioType, 40 + Math.random()*30);
+  } else {
+    // small pause then go to next line or finish
+    setTimeout(()=>{
+      lineIdx++;
+      if(lineIdx < bioLines.length){ pos=0; bioEl.textContent=''; bioType(); }
+      else bioEl.textContent = bioLines.join(' ');
+    }, 700);
+  }
+}
+bioType();
+
+/* ========= image upload -> set as profile (data URL) ========= */
+const imgUpload = document.getElementById('imgUpload');
+const imgBtn = document.getElementById('imgBtn');
+const profileImg = document.getElementById('profileImg');
+imgBtn.addEventListener('click', ()=> imgUpload.click());
+imgUpload.addEventListener('change', (e)=>{
+  const f = e.target.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = ()=> {
+    profileImg.src = reader.result;
+    // subtle border glow
+    document.querySelector('.avatar').style.boxShadow = '0 10px 40px rgba(0,255,106,0.06)';
+  };
+  reader.readAsDataURL(f);
+});
+
+/* ========= audio upload & controls for local mp3 ========= */
+const audioUpload = document.getElementById('audioUpload');
+const audioBtn = document.getElementById('audioBtn');
+const playBtn = document.getElementById('playBtn');
+const pauseBtn = document.getElementById('pauseBtn');
+const audioName = document.getElementById('audioName');
+const themeAudio = document.getElementById('themeAudio');
+
+audioBtn.addEventListener('click', ()=> audioUpload.click());
+audioUpload.addEventListener('change', (e)=>{
+  const f = e.target.files[0];
+  if(!f) return;
+  const url = URL.createObjectURL(f);
+  themeAudio.src = url;
+  audioName.textContent = f.name;
+  // auto play allowed only after user interaction — we already had one (click)
+  themeAudio.play().catch(()=>{/* ignore autoplay block */});
+});
+playBtn.addEventListener('click', ()=> themeAudio.src ? themeAudio.play() : alert('Upload a local mp3 by clicking "Upload MP3 (Theme)"') );
+pauseBtn.addEventListener('click', ()=> themeAudio.pause());
+
+/* ========= matrix-style code rain background (canvas) ========= */
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+let W = canvas.width = innerWidth;
+let H = canvas.height = innerHeight;
+window.addEventListener('resize', ()=>{ W = canvas.width = innerWidth; H = canvas.height = innerHeight; initCols(); });
+
+const letters = '01+-<>/[]{}()*&^%$#@!abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+let fontSize = 14;
+let columns = Math.floor(W / fontSize);
+let drops = [];
+function initCols(){
+  fontSize = Math.max(12, Math.floor(Math.min(18, innerWidth/60)));
+  columns = Math.floor(W / fontSize);
+  drops = [];
+  for(let x=0;x<columns;x++){ drops[x] = Math.random()*H; }
+}
+initCols();
+
+function draw(){
+  ctx.fillStyle = 'rgba(0,0,0,0.18)';
+  ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = 'rgba(0,209,255,0.08)';
+  ctx.font = fontSize + 'px monospace';
+  for(let i=0;i<drops.length;i++){
+    const text = letters.charAt(Math.floor(Math.random()*letters.length));
+    const x = i*fontSize;
+    ctx.fillStyle = Math.random()>0.9 ? 'rgba(0,255,106,0.9)' : 'rgba(0,209,255,0.5)';
+    ctx.fillText(text, x, drops[i]);
+    if(drops[i] > H && Math.random()>0.975) drops[i]=0;
+    drops[i] += fontSize * (0.3 + Math.random()*0.9);
+  }
+}
+let anim = setInterval(draw, 60);
+
+/* ========= accessibility: stop effect on user preference (prefers-reduced-motion) ========= */
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(prefersReduced){
+  clearInterval(anim);
+  canvas.style.display='none';
+}
+
+/* ========= small niceties: clicking name scroll to about ========= */
+document.querySelector('.brand h1').addEventListener('click', ()=>{ document.getElementById('about').scrollIntoView({behavior:'smooth'}) });
+
+/* ========= helpful note: how to embed permanent image as base64 in HTML (optional) ========= */
+/*
+  If you prefer the image permanently embedded, upload the image with 'Upload Photo',
+  then copy the image data URL (shown as src of #profileImg) and replace the <img src="..."> value
+  in this HTML file: that makes it permanently embedded (no upload required later).
+*/
+
+</script>
+</body>
+</html>
